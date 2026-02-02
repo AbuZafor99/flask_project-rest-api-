@@ -60,4 +60,21 @@ class user_model():
             return make_response({"message": "User info updated successfully"}, 201)
         else:
             return make_response({"message": "Nothing to update"}, 204)
+        
+    def user_pagination_model(self,limit,page):
+        try:
+            limit=int(limit)
+            page=int(page)
+            start=(page*limit)-limit
+            self.cur.execute(f"SELECT * FROM user LIMIT {start},{limit}")
+            result= self.cur.fetchall()
+            if len(result)>0:
+                return make_response({"payload": result, "current_page": page, "limit":limit}, 200)
+            else:   
+                return make_response({"message": "No users found"}, 204)
+        except:
+            return make_response({"message": "Invalid limit or page number"}, 400)
+        
+        
+    
                 

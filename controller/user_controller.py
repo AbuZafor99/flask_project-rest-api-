@@ -25,3 +25,7 @@ def deleteuser_controller(id):
 @app.route("/user/updateinfo/<id>",methods=["PATCH"])
 def user_updateinfo_controller(id):
     return my_user.user_updateinfo_model(request.form,id)
+
+@app.route("/user/pagination/limit/<limit>/page/<page>",methods=["GET"])
+def user_pagination_controller(limit,page):
+    return my_user.user_pagination_model(limit,page)
