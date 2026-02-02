@@ -20,3 +20,8 @@ def updateuser_controller():
 @app.route("/user/deleteuser/<int:id>",methods=["DELETE"])
 def deleteuser_controller(id):
     return my_user.user_deleteuser_model({"id": id})
+
+
+@app.route("/user/updateinfo/<id>",methods=["PATCH"])
+def user_updateinfo_controller(id):
+    return my_user.user_updateinfo_model(request.form,id)

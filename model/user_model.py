@@ -46,4 +46,18 @@ class user_model():
             return make_response({"message": "User deleted successfully"}, 200)
         else:
             return make_response({"message": "User not found"}, 404)
+        
+        
+    def user_updateinfo_model(self,data,id):
+        req="UPDATE user SET "
+        for key in data:
+            req+= f"{key}='{data[key]}',"
+        req=req.rstrip(",")
+        req+= f" WHERE id={id}"
+        print(req)
+        self.cur.execute(req)
+        if self.cur.rowcount>0:
+            return make_response({"message": "User info updated successfully"}, 201)
+        else:
+            return make_response({"message": "Nothing to update"}, 204)
                 
