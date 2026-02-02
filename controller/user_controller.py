@@ -1,0 +1,22 @@
+from app import app
+from flask import request
+import model.user_model as user_model
+
+my_user=user_model.user_model()
+
+@app.route("/user/getallusers",methods=["GET"])
+def getalluser_controller():
+    return my_user.user_getalluser_model()
+
+@app.route("/user/adduser",methods=["POST"])
+def adduser_controller():
+    return my_user.user_adduser_model(request.form)
+
+@app.route("/user/updateuser",methods=["PUT"])
+def updateuser_controller():
+    return my_user.user_updateuser_model(request.form)
+
+
+@app.route("/user/deleteuser/<int:id>",methods=["DELETE"])
+def deleteuser_controller(id):
+    return my_user.user_deleteuser_model({"id": id})
