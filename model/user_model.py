@@ -1,5 +1,6 @@
 import mysql.connector
 import json
+from flask import make_response
 
 class user_model():
     def __init__(self):
@@ -20,26 +21,29 @@ class user_model():
         self.cur.execute("SELECT * FROM user")
         result= self.cur.fetchall()
         if len(result)>0:
-            return {"payload": result}
+            return make_response({"payload": result}, 200)
         else:
-            return {"message": "No users found"}
+            return make_response({"message": "No users found"}, 204)
         # return "User signup model method called"
         
     def user_adduser_model(self,data):
-        self.cur.execute(f"INSERT INTO user (name,email,phone,role,password) VALUES ('{data['name']}','{data['email']}','{data['phone']}','{data['role']}','{data['password']}')")
-        return {"message": "User added successfully"}
+        try:
+            self.cur.execute(f"INSERT INTO user (name,email,phone,role,password) VALUES ('{data['name']}','{data['email']}','{data['phone']}','{data['role']}','{data['password']}')")
+            return make_response({"message": "User added successfully"}, 201)
+        except:
+            return make_response({"message": "Failed to add user"}, 400)
     
     def user_updateuser_model(self,data):
         self.cur.execute(f"UPDATE user SET name='{data['name']}', email='{data['email']}', phone='{data['phone']}', role='{data['role']}', password='{data['password']}' WHERE id={data['id']}")
         if self.cur.rowcount>0:
-            return {"message": "User updated successfully"}
+            return make_response({"message": "User updated successfully"}, 200)
         else:
-            return {"message": "Nothing to update"}
+            return make_response({"message": "Nothing to update"}, 204)
         
     def user_deleteuser_model(self,data):
         self.cur.execute(f"DELETE FROM user WHERE id={data['id']}")
         if self.cur.rowcount>0:
-            return {"message": "User deleted successfully"}
+            return make_response({"message": "User deleted successfully"}, 200)
         else:
-            return {"message": "User not found"}
+            return make_response({"message": "User not found"}, 404)
                 
